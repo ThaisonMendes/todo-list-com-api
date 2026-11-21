@@ -1,0 +1,156 @@
+.line {
+    display: block;
+    margin: 20px 0;
+    background-color: #aaa;
+    height: 1px;
+}
+
+.wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding-inline: 1rem;
+}
+
+.form-container {
+    width: 400px;
+    padding: 24px;
+    background-color: #fff;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.header-modal {
+    position: relative;
+}
+
+.header-modal .close-icon {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translate(-50%, -50%);
+    color: var(--dark-blue);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.form__title {
+    font-size: 32px;
+    color: var(--dark-blue);
+}
+
+.form__group {
+    margin-bottom: 14px;
+}
+
+.form__input,
+.form__button {
+    width: 100%;
+    min-height: 40px;
+    font: inherit;
+    border: none;
+    border-radius: 4px;
+}
+
+.form__label {
+    display: inline-block;
+    margin-bottom: 4px;
+    color: var(--dark-blue);
+    font-weight: 500;
+}
+
+.form__label::after {
+    content: "*"; 
+    color: #ff3277;
+    font-weight: 500;
+}
+
+.form__input {
+    padding-inline: 8px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--blue);
+    outline: none;
+}
+
+.form__input:focus {
+    border-width: 2px;
+}
+
+.form__input--textarea {
+    min-height: 150px;
+    padding: 4px 8px;
+}
+
+.form__button {
+    background-color: var(--blue);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: background-color .3s;
+}
+
+.form__button:hover {
+    background-color: var(--dark-blue);
+}
+
+.form__button:active {
+    transform: scale(0.9);
+}
+
+.pass-area {
+    position: relative;
+}
+
+.form__input--password {
+    padding-right: 36px;
+}
+
+.form__input--togglePassIcon  {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translate(-50%, -50%);
+    color: var(--blue);
+    cursor: pointer;
+}
+
+.message-error {
+    display: none;
+    margin-top: 4px;
+    color: #ff3277;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.pass-txt {
+    margin: 24px 0 24px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.pass-txt a {
+    font: inherit;
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.pass-txt a:hover {
+    text-decoration: underline;
+}
+
+.sign-txt {
+    margin: 24px 0 8px 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.sign-txt a {
+    font: inherit;
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.sign-txt a:hover {
+    text-decoration: underline;
+}

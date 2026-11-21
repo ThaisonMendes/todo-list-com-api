@@ -1,0 +1,34 @@
+@charset "UTF-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap');
+
+:root {
+    --bg-color: #e5eff1;
+    --bg-input: #f0f9fc;
+    --blue: #266b97;
+    --dark-blue: #0e3c54;
+    --error-color: #ff3277;
+}
+
+::selection {
+    background-color: var(--blue);
+    color: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Karla", sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: #272727;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Blue Note</title>
+    <link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon">
+    <!-- Icones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <!-- Estilos -->
+    <link rel="stylesheet" href="/styles/form.css">
+    <link rel="stylesheet" href="/styles/global.css">
+</head>
+<body>
+    <section class="wrapper">
+        <div class="form-container">
+            <h1 class="form__title">Login</h1>
+            <span class="line"></span>
+            <form>
+                <div class="form__group">
+                    <label for="name-input" class="form__label">Nome</label>
+                    <input type="text" class="form__input" id="name-input" required>
+                    <p class="message-error">Campo vazio</p>
+                </div>
+                <div class="form__group">
+                    <label for="pass-input" class="form__label">Senha</label>
+                    <div class="pass-area">
+                        <input type="password" class="form__input form__input--password" id="pass-input" required>
+                        <i class="form__input--togglePassIcon fa-regular fa-eye-slash"></i>
+                    </div>
+                    <p class="message-error">Senha inválida</p>
+                </div>
+                <p class="pass-txt">Esqueceu sua senha? <a href="#">Crie uma nova senha</a></p>
+                <button type="submit" class="form__button">Entrar</button>
+            </form>
+            <p class="sign-txt">Não tem uma conta? <a href="pages/signupForm.html">Cadastre-se agora</a></p>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Tarefas - Blue Note</title>
+    <link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon">
+    <!-- Icones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <!-- Estilos -->
+    <link rel="stylesheet" href="/styles/global.css">
+    <link rel="stylesheet" href="/styles/painel.css">
+    <link rel="stylesheet" href="/styles/form.css">
+    <!-- Scripts -->
+    <script src="/scripts/main.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <h1>Painel de Tarefas</h1>
+                <button class="btn-open-modal-add" id="btn-open-modal-add">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Nova Tarefa</span>
+                </button>
+                <div class="user-perfil">
+                    <span class="user-perfil__photo">T</span>
+                    <span class="user-perfil__name">Thaison</span>
+                </div>
+                
+                <a href="/pages/signupForm.html">Sair</a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="painel">
+            <div class="container">
+                <div class="tasks-container">
+                    <div class="task-card">
+                        <small class="task-card__date">20/11/2026</small>
+                        <h2 class="task-card__title">TITULO</h2>
+                        <p class="task-card__description">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt maxime aut modi explicabo rerum distinctio quod expedita exercitationem molestiae magni ducimus, totam sint! Nemo numquam nesciunt quos aliquid delectus dolorem!</p>
+                        <div class="task-card__btn-area">
+                            <button type="button" class="task-card__btn--blue">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                <span>Editar</span>
+                            </button>
+                            <button type="button" class="task-card__btn--red">
+                                <i class="fa-solid fa-trash-can"></i>
+                                <span>Deletar</span>
+                            </button>
+                            <button type="button" class="task-card__btn--green">
+                                <i class="fa-solid fa-check"></i>
+                                <span>Concluir</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <dialog class="modal-task-add" id="modal-task-add">
+        <div class="header-modal">
+            <h1 class="form__title">Nova tarefa</h1>
+            <i id="btn-close-modal-add" class="close-icon fa-regular fa-circle-xmark"></i>
+        </div>
+        <span class="line"></span>
+        <form class="form">
+            <div class="form__group">
+                <label for="task-title-input" class="form__label">Titulo</label>
+                <input type="text" class="form__input" id="task-title-input" placeholder="Ex.: Estudar Front End" required>
+                <p class="message-error"></p>
+            </div>
+            <div class="form__group">
+                <label for="task-description-input" class="form__label">Descrição</label>
+                <textarea class="form__input form__input--textarea" id="task-description-input" placeholder="Ex.: Pesquisar uma API" required></textarea>
+                <p class="message-error"></p>
+            </div>
+            <button type="submit" class="form__button">Adicionar</button>
+        </form>
+    </dialog>
+</body>
+</html>
