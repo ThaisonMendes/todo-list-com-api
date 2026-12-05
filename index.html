@@ -10,22 +10,24 @@
     <!-- Estilos -->
     <link rel="stylesheet" href="/styles/form.css">
     <link rel="stylesheet" href="/styles/global.css">
+    <!-- Scripts -->
+    <script src="/scripts/login.js" type="module" defer></script>
 </head>
 <body>
     <section class="wrapper">
         <div class="form-container">
             <h1 class="form__title">Login</h1>
             <span class="line"></span>
-            <form>
+            <form id="login-form">
                 <div class="form__group">
                     <label for="name-input" class="form__label">Nome</label>
-                    <input type="text" class="form__input" id="name-input" required>
+                    <input type="text" class="form__input" id="username-input" required>
                     <p class="message-error">Campo vazio</p>
                 </div>
                 <div class="form__group">
                     <label for="pass-input" class="form__label">Senha</label>
                     <div class="pass-area">
-                        <input type="password" class="form__input form__input--password" id="pass-input" required>
+                        <input type="password" class="form__input form__input--password" id="password-input" required>
                         <i class="form__input--togglePassIcon fa-regular fa-eye-slash"></i>
                     </div>
                     <p class="message-error">Senha inválida</p>

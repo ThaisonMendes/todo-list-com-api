@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="/styles/painel.css">
     <link rel="stylesheet" href="/styles/form.css">
     <!-- Scripts -->
-    <script src="/scripts/main.js" defer></script>
+    <script src="/scripts/painel.js" type="module" defer></script>
 </head>
 <body>
     <header>
@@ -54,18 +54,41 @@
                                 <span>Concluir</span>
                             </button>
                         </div>
+                        
+                    </div>
+                    <div class="task-card">
+                        <small class="task-card__date">20/11/2026</small>
+                        <h2 class="task-card__title">TITULO</h2>
+                        <p class="task-card__description">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt maxime aut modi explicabo rerum distinctio quod expedita exercitationem molestiae magni ducimus, totam sint! Nemo numquam nesciunt quos aliquid delectus dolorem!</p>
+                        <div class="task-card__btn-area">
+                            <button type="button" class="task-card__btn--blue">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                <span>Editar</span>
+                            </button>
+                            <button type="button" class="task-card__btn--red">
+                                <i class="fa-solid fa-trash-can"></i>
+                                <span>Deletar</span>
+                            </button>
+                            <button type="button" class="task-card__btn--green">
+                                <i class="fa-solid fa-check"></i>
+                                <span>Concluir</span>
+                            </button>
+                        </div>
+                        
                     </div>
                 </div>
             </div>
         </section>
     </main>
-    <dialog class="modal-task-add" id="modal-task-add">
+
+    <!-- MODAL DE ADICIONAR TAREFA -->
+    <dialog class="add-task-modal" id="add-task-modal">
         <div class="header-modal">
             <h1 class="form__title">Nova tarefa</h1>
             <i id="btn-close-modal-add" class="close-icon fa-regular fa-circle-xmark"></i>
         </div>
         <span class="line"></span>
-        <form class="form">
+        <form class="form" id="task-form">
             <div class="form__group">
                 <label for="task-title-input" class="form__label">Titulo</label>
                 <input type="text" class="form__input" id="task-title-input" placeholder="Ex.: Estudar Front End" required>

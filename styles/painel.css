@@ -131,7 +131,7 @@ header h1 {
     border: 1px solid #1E40AF;
 }
 
-.modal-task-add {
+.add-task-modal {
     margin: auto;
     border: none;
     width: 400px;
@@ -139,6 +139,6 @@ header h1 {
     background-color: #fff;
 }
 
-.modal-task-add::backdrop {
+.add-task-modal::backdrop {
   background: rgba(0, 0, 0, 0.5);
 }
