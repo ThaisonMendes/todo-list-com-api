@@ -1,10 +1,11 @@
-import {apiURL, token, user, salveLogin} from '/scripts/config.js';
+import {apiURL} from '/scripts/config.js';
+import {guardarLogin} from '/scripts/auth.js';
 
 class Login {
     constructor() {
         this.form = document.getElementById('login-form');
-        this.username = document.getElementById('username-input');
-        this.password = document.getElementById('password-input');
+        this.nome = document.getElementById('username-input');
+        this.senha = document.getElementById('password-input');
     }
 
     async fazerLogin () {
@@ -15,19 +16,19 @@ class Login {
                     "Content-Type": "application/json; charset=UTF-8"
                 },
                 body: JSON.stringify({
-                    username: this.username.value,
-                    password: this.password.value
+                    username: this.nome.value,
+                    password: this.senha.value
                 })
             });
-            const data = await res.json();
-            console.log(data);
-            salveLogin(data);
+            const dados = await res.json();
+            console.log(dados);
+            guardarLogin(dados);
         } catch (error) {
             throw new Error(error);
         }
     }
 
-    submitForm() {
+    enviarFormulario() {
         this.form.addEventListener('submit', (e) => {
             e.preventDefault()
             this.fazerLogin();
@@ -35,7 +36,7 @@ class Login {
     }
 
     init() {
-        this.submitForm();
+        this.enviarFormulario();
     }
 }
 

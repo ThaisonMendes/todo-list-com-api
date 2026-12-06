@@ -1,11 +1,11 @@
 import {apiURL} from '/scripts/config.js';
 
-class Signup {
+class RegistrarUsuario {
     constructor() {
         this.form = document.getElementById("signup-form");
-        this.username = document.getElementById('username-input');
+        this.nome = document.getElementById('username-input');
         this.email = document.getElementById('email-input');
-        this.password = document.getElementById('password-input');
+        this.senha = document.getElementById('password-input');
     }
 
     async register() {
@@ -16,9 +16,9 @@ class Signup {
                     "Content-Type": "application/json; charset=UTF-8",
                 },
                 body: JSON.stringify({
-                    username: this.username.value,
+                    username: this.nome.value,
                     email: this.email.value,
-                    password: this.password.value
+                    password: this.senha.value
                 }),
             });
             console.log("Cadastrado com sucesso!");
@@ -27,7 +27,7 @@ class Signup {
         }
     }
 
-    submitForm () {
+    enviarFormulario () {
         this.form.addEventListener("submit", (e) => {
             e.preventDefault();
             this.register();
@@ -35,9 +35,9 @@ class Signup {
     }
 
     init() {
-        this.submitForm();
+        this.enviarFormulario();
     }
 }
 
-const signup = new Signup();
-signup.init();
+const registrarUsuario = new RegistrarUsuario();
+registrarUsuario.init();

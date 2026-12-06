@@ -1,17 +1,17 @@
-import {apiURL, token, user, salveLogin, loggout, isLoggedIn, getToken, getUser} from '/scripts/config.js'
+import {apiURL} from '/scripts/config.js'
 
 const addTaskModal = document.getElementById("add-task-modal");
 
 class TodoList {
     constructor() {
         this.form = document.getElementById("task-form");
-        this.titleInput = document.getElementById("task-title-input");
-        this.descriptionInput = document.getElementById("task-description-input");
+        this.tituloInput = document.getElementById("task-title-input");
+        this.descricaoInput = document.getElementById("task-description-input");
         this.tasksContainer = document.getElementById("tasks-container");
         this.tasks = [];
     }
 
-    async getTasks() {
+    async buscarTarefas() {
         const res = await fetch(apiURL + "/api/tasks/", {
             headers: ""
         });
@@ -20,7 +20,7 @@ class TodoList {
         console.log(this.tasks);
     }
 
-    async createTask() {
+    async registrarTarefa() {
         try {
             await fetch(apiURL + "/api/tasks/", {
                 method: "POST",
@@ -38,17 +38,17 @@ class TodoList {
         }
     }
 
-    submitForm() {
+    enviarFormulario() {
         this.form.addEventListener("submit", (e) => {
             e.preventDefault();
-            this.createTask();
+            this.registrarTarefa();
             console.log(this.tasks);
         });
     }
 
     init() {
-        this.getTasks();
-        this.submitForm();
+        this.buscarTarefas();
+        this.enviarFormulario();
     }
 }
 
