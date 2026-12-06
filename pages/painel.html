@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="/styles/form.css">
     <!-- Scripts -->
     <script src="/scripts/painel.js" type="module" defer></script>
+    <script src="/scripts/auth.js" type="module" defer></script>
 </head>
 <body>
     <header>
@@ -23,9 +24,9 @@
                     <i class="fa-solid fa-plus"></i>
                     <span>Nova Tarefa</span>
                 </button>
-                <div class="user-perfil">
-                    <span class="user-perfil__photo">T</span>
-                    <span class="user-perfil__name">Thaison</span>
+                <div class="user-profile">
+                    <span class="user-profile__photo" id="user-profile-photo">N</span>
+                    <span class="user-profile__name" id="user-profile-name">Nome de usuário</span>
                 </div>
                 
                 <button type="button" id="loggout-btn">Sair</button>

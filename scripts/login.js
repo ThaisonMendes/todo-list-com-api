@@ -15,8 +15,8 @@ class Login {
         this.userData = data.user;
 
         localStorage.setItem("blue_note_token", this.token);
-        localStorage.setItem("blue_note_usuario", JSON.stringify(this.userData));
-    };
+        localStorage.setItem("blue_note_user", JSON.stringify(this.userData));
+    }
 
     async login () {
         try {
@@ -30,8 +30,8 @@ class Login {
                     password: this.passwordInput.value
                 })
             });
-            const dados = await res.json();
-            this.saveLogin(dados);
+            const data = await res.json();
+            this.saveLogin(data);
         } catch (error) {
             throw new Error(error);
         }
@@ -40,7 +40,7 @@ class Login {
     submitForm() {
         this.form.addEventListener('submit', (e) => {
             e.preventDefault()
-            this.fazerLogin();
+            this.login();
         })
     }
 

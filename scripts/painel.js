@@ -1,6 +1,24 @@
-import {apiURL} from '/scripts/config.js'
+import { apiURL } from '/scripts/config.js'
+import { getToken, getUser, isLoggedIn } from '/scripts/auth.js'
 
-const addTaskModal = document.getElementById("add-task-modal");
+const btnOpenModalAdd = document.getElementById('btn-open-modal-add'); // Botão de abrir modal de adicionar tarefas
+const btnCloseModalAdd = document.getElementById('btn-close-modal-add'); // Botão de fechar modal de adicionar tarefas
+const addTaskModal = document.getElementById("add-task-modal"); // Modal de adicionar tarefas
+const loggoutBtn = document.getElementById("loggout-btn");
+
+function refreshNavbar() {
+    loggoutBtn.hidden = !isLoggedIn();
+    btnOpenModalAdd.hidden = !isLoggedIn();
+
+    if (isLoggedIn()) {
+        const userData = getUser();
+        document.getElementById("user-profile-name").textContent = userData.username;
+        document.getElementById("user-profile-photo").textContent = userData.username[0];
+        document.querySelector(".user-profile").classList.add('user-profile--open');
+    } else {
+        document.querySelector(".user-profile").classList.remove('user-profile--open');
+    }
+}
 
 class TodoList {
     constructor() {
@@ -13,7 +31,7 @@ class TodoList {
 
     async getTasks() {
         const res = await fetch(apiURL + "/api/tasks/", {
-            headers: "Bearer"
+            headers: "Bearer " + getToken()
         });
         const data = await res.json();
         this.tasks = JSON.parse(data);
@@ -52,9 +70,7 @@ class TodoList {
 
 document.addEventListener("DOMContentLoaded", () => {
     // Abrir e fechar modal
-    document.getElementById('btn-open-modal-add').addEventListener("click", () => {addTaskModal.showModal()});
-    document.getElementById('btn-close-modal-add').addEventListener("click", () => {addTaskModal.close()});
-
-    const todoList = new TodoList();
-    todoList.init();
+    btnOpenModalAdd.addEventListener("click", () => {addTaskModal.showModal()});
+    btnCloseModalAdd.addEventListener("click", () => {addTaskModal.close()});
+    refreshNavbar();
 })

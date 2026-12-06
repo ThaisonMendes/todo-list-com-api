@@ -39,13 +39,17 @@ header h1 {
     transform: scale(0.9);
 }
 
-.user-perfil {
-    display: flex;
+.user-profile {
+    display: none;
     align-items: center;
     gap: 10px;
 }
 
-.user-perfil__photo {
+.user-profile--open {
+    display: flex;
+}
+
+.user-profile__photo {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -57,7 +61,7 @@ header h1 {
     border-radius: 50%;
 }
 
-.user-perfil__name {
+.user-profile__name {
     font-size: 18px;
     font-weight: 500;
 }
