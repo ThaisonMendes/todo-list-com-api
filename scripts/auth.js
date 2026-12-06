@@ -1,13 +1,20 @@
 let token = "";
+let userData = null
 
-let user = null
+export function saveLogin(data) {
+    token = data.token;
+    userData = data.user;
+
+    localStorage.setItem("todo_list_token", token);
+    localStorage.setItem("todo_list_user", userData);
+}
 
 export function getToken() {
-    return localStorage.getItem("blue_note_token") || "";
+    return localStorage.getItem("todo_list_token") || "";
 }
 
 export function getUser() {
-    const user = localStorage.getItem("blue_note_user");
+    const user = localStorage.getItem("todo_list_user");
     return user ? JSON.parse(user) : null;
 }
 
