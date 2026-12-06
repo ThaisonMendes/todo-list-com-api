@@ -5,22 +5,21 @@ const addTaskModal = document.getElementById("add-task-modal");
 class TodoList {
     constructor() {
         this.form = document.getElementById("task-form");
-        this.tituloInput = document.getElementById("task-title-input");
-        this.descricaoInput = document.getElementById("task-description-input");
+        this.titleInput = document.getElementById("task-title-input");
+        this.descriptionInput = document.getElementById("task-description-input");
         this.tasksContainer = document.getElementById("tasks-container");
         this.tasks = [];
     }
 
-    async buscarTarefas() {
+    async getTasks() {
         const res = await fetch(apiURL + "/api/tasks/", {
-            headers: ""
+            headers: "Bearer"
         });
         const data = await res.json();
         this.tasks = JSON.parse(data);
-        console.log(this.tasks);
     }
 
-    async registrarTarefa() {
+    async registerTask() {
         try {
             await fetch(apiURL + "/api/tasks/", {
                 method: "POST",
@@ -38,17 +37,16 @@ class TodoList {
         }
     }
 
-    enviarFormulario() {
+    submitForm() {
         this.form.addEventListener("submit", (e) => {
             e.preventDefault();
-            this.registrarTarefa();
-            console.log(this.tasks);
+            this.registerTask();
         });
     }
 
     init() {
-        this.buscarTarefas();
-        this.enviarFormulario();
+        this.getTasks();
+        this.submitForm();
     }
 }
 
@@ -60,4 +58,3 @@ document.addEventListener("DOMContentLoaded", () => {
     const todoList = new TodoList();
     todoList.init();
 })
-
