@@ -1,6 +1,4 @@
-import {apiURL} from '/scripts/config.js';
-
-let token = ""
+import {apiURL, token, user, salveLogin} from '/scripts/config.js';
 
 class Login {
     constructor() {
@@ -9,7 +7,7 @@ class Login {
         this.password = document.getElementById('password-input');
     }
 
-    async login () {
+    async fazerLogin () {
         try {
             const res = await fetch(apiURL + "/api/login/", {
                 method: "POST",
@@ -21,9 +19,9 @@ class Login {
                     password: this.password.value
                 })
             });
-            const data = res.json();
+            const data = await res.json();
             console.log(data);
-            token = data.token;
+            salveLogin(data);
         } catch (error) {
             throw new Error(error);
         }
@@ -32,7 +30,7 @@ class Login {
     submitForm() {
         this.form.addEventListener('submit', (e) => {
             e.preventDefault()
-            this.login();
+            this.fazerLogin();
         })
     }
 
