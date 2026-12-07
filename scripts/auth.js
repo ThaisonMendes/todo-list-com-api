@@ -2,11 +2,8 @@ let token = "";
 let userData = null
 
 export function saveLogin(data) {
-    token = data.token;
-    userData = data.user;
-
-    localStorage.setItem("todo_list_token", token);
-    localStorage.setItem("todo_list_user", userData);
+    localStorage.setItem("todo_list_token", data.token);
+    localStorage.setItem("todo_list_user", JSON.stringify(data.user));
 }
 
 export function getToken() {

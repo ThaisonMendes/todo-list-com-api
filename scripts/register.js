@@ -1,12 +1,28 @@
-import {apiURL} from '/scripts/config.js';
+const apiURL = "https://todo-api-0hhb.onrender.com";
 
-const form = document.getElementById("signup-form");
+const registerForm = document.getElementById("signup-form");
+const registerBtn = document.getElementById("register-btn")
 const usernameInput = document.getElementById('username-input');
 const emailInput = document.getElementById('email-input');
 const passwordInput = document.getElementById('password-input');
 
+function updateButtonText (msg) {
+    registerBtn.textContent = msg;
+}
+
+function disableButton () {
+    registerBtn.disabled = true;
+    updateButtonText("Aguarde...");
+}
+
+function enableButtton () {
+    registerBtn.disabled = false;
+    updateButtonText("Cadastrar");
+}
+
 async function register() {
     try {
+        disableButton();
         await fetch(apiURL + "/api/register/", {
             method: "POST",
             headers: {
@@ -18,7 +34,18 @@ async function register() {
                 password: passwordInput.value
             }),
         });
+
+        if (!res.ok) {
+            enableButtton();
+            return
+        }
+
         console.log("Usuário cadastrado com sucesso!");
+        setTimeout(() => {
+            updateButtonText("Redirecionando usuário...");
+        }, 3000);
+        location.assign("/index.html");
+        
     } catch (error) {
         throw new Error(error);
     }

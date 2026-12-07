@@ -6,7 +6,7 @@ const form = document.getElementById("task-form");
 const titleInput = document.getElementById("task-title-input");
 const descriptionInput = document.getElementById("task-description-input");
 const tasksContainer = document.getElementById("tasks-container");
-const tasks = [];
+let tasksDataArr = [];
 
 /* MODAL */
 const btnOpenModalAdd = document.getElementById('btn-open-modal-add'); // Botão de abrir modal de adicionar tarefas
@@ -32,10 +32,19 @@ function refreshNavbar() {
 async function getTasks() {
     try {
         const res = await fetch(apiURL + "/api/tasks/", {
-            headers: "Bearer " + getToken()
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${getToken()}`,
+                "Content-Type": "application/json"
+            }
         });
+
+        if (!res.ok) {
+            throw new Error(`Erro HTTP: ${res.status}`);
+        }
+        
         const data = await res.json();
-        tasks = JSON.parse(data);
+        tasksDataArr = data.value
     } catch (error) {
         throw new Error(error);
     }
@@ -71,7 +80,8 @@ function init() {
         btnOpenModalAdd.addEventListener("click", () => { addTaskModal.showModal() });
         btnCloseModalAdd.addEventListener("click", () => { addTaskModal.close() });
         refreshNavbar();
-        getTasks();
+        
+        console.log(tasksDataArr)
         submitRegister();
     });
 }

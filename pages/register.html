@@ -11,14 +11,14 @@
     <link rel="stylesheet" href="/styles/form.css">
     <link rel="stylesheet" href="/styles/global.css">
     <!-- Scripts -->
-    <script src="/scripts/register-user.js" type="module" defer></script>
+    <script src="/scripts/register.js" type="module" defer></script>
 </head>
 <body>
     <section class="wrapper">
         <div class="form-container">
             <h1 class="form__title">Cadastro</h1>
             <span class="line"></span>
-            <form id="signup-form">
+            <form id="register-form">
                 <div class="form__group">
                     <label for="name-input" class="form__label">Nome</label>
                     <input type="text" class="form__input" id="username-input" required>
@@ -37,7 +37,8 @@
                     </div>
                     <p class="message-error">Senha inválida</p>
                 </div>
-                <button type="submit" id="signup-btn" class="form__button">Cadastrar-se</button>
+                <button type="submit" id="register-btn" class="form__button">Cadastrar</button>
+                <p class="message-error">Usuario ou senha inválida</p>
             </form>
             <p class="sign-txt">Já tem uma conta? <a href="/index.html">Faça login</a></p>
         </div>

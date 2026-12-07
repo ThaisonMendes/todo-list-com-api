@@ -1,12 +1,29 @@
-import {apiURL} from '/scripts/config.js';
 import { saveLogin } from '/scripts/auth.js'
 
-const form = document.getElementById('login-form');
+const apiURL = "https://todo-api-0hhb.onrender.com";
+
+const loginForm = document.getElementById('login-form');
+const loginBtn = document.getElementById('login-btn');
 const usernameInput = document.getElementById('username-input');
 const passwordInput = document.getElementById('password-input');
 
+function updateButtonText (msg) {
+    loginBtn.textContent = msg;
+}
+
+function disableButton () {
+    loginBtn.disabled = true;
+    updateButtonText("Aguarde...");
+}
+
+function enableButtton () {
+    loginBtn.disabled = false;
+    updateButtonText("Entrar");
+}
+
 async function login () {
     try {
+        disableButton();
         const res = await fetch(apiURL + "/api/login/", {
             method: "POST",
             headers: {
@@ -17,15 +34,29 @@ async function login () {
                 password: passwordInput.value
             })
         });
+
+        if (!res.ok) {
+            enableButtton();
+            return;
+        }
+        
         const data = await res.json();
+        console.log(data);
+
         saveLogin(data);
+
+        setTimeout(() => {
+            updateButtonText("Redirecionando usuário...");
+        }, 3000);
+        location.assign("/pages/painel-admin.html");
+
     } catch (error) {
         throw new Error(error);
     }
 }
 
 function submitForm() {
-    form.addEventListener('submit', (e) => {
+    loginForm.addEventListener('submit', (e) => {
         e.preventDefault()
         login();
     })

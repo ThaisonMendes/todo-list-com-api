@@ -97,6 +97,13 @@
     transform: scale(0.9);
 }
 
+
+.form__button:disabled {
+    background-color: var(--disabled-bg);
+    color: var(--disabled-text);
+    cursor: not-allowed;
+}
+
 .pass-area {
     position: relative;
 }
