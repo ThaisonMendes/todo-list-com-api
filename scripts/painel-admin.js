@@ -1,22 +1,24 @@
-import { apiURL } from '/scripts/config.js'
-import { getToken, getUser, isLoggedIn } from '/scripts/auth.js'
+import { logout, getToken, getUser, isLoggedIn } from '/scripts/auth.js'
 
-/* FORMULÁRIO */
+const apiURL = "https://todo-api-0hhb.onrender.com";
+
+// FORMULARIO
 const form = document.getElementById("task-form");
 const titleInput = document.getElementById("task-title-input");
 const descriptionInput = document.getElementById("task-description-input");
 const tasksContainer = document.getElementById("tasks-container");
 let tasksDataArr = [];
 
-/* MODAL */
+// MODAL
 const btnOpenModalAdd = document.getElementById('btn-open-modal-add'); // Botão de abrir modal de adicionar tarefas
 const btnCloseModalAdd = document.getElementById('btn-close-modal-add'); // Botão de fechar modal de adicionar tarefas
 const addTaskModal = document.getElementById("add-task-modal"); // Modal de adicionar tarefas
 
-function refreshNavbar() {
-    const loggoutBtn = document.getElementById("loggout-btn");
+// NAVBAR
+const logoutBtn = document.getElementById("logout-btn");
 
-    loggoutBtn.hidden = !isLoggedIn();
+function refreshNavbar() {
+    logoutBtn.hidden = !isLoggedIn();
     btnOpenModalAdd.hidden = !isLoggedIn();
 
     if (isLoggedIn()) {
@@ -76,14 +78,20 @@ function submitRegister() {
 }
 
 function init() {
-    document.addEventListener("DOMContentLoaded", () => {
-        btnOpenModalAdd.addEventListener("click", () => { addTaskModal.showModal() });
-        btnCloseModalAdd.addEventListener("click", () => { addTaskModal.close() });
-        refreshNavbar();
-        
-        console.log(tasksDataArr)
-        submitRegister();
-    });
+    console.log(tasksDataArr)
+    submitRegister();
 }
 
-init()
+document.addEventListener("DOMContentLoaded", () => {
+    refreshNavbar();
+
+    btnOpenModalAdd.addEventListener("click", () => { addTaskModal.showModal() });
+    btnCloseModalAdd.addEventListener("click", () => { addTaskModal.close() });
+    
+    logoutBtn.addEventListener("click", () => {
+        logout();
+        location.assign("/index.html");
+    });
+});
+
+init();

@@ -41,10 +41,11 @@ async function register() {
         }
 
         console.log("Usuário cadastrado com sucesso!");
+
+        updateButtonText("Redirecionando usuário...");
         setTimeout(() => {
-            updateButtonText("Redirecionando usuário...");
+            location.assign("/index.html"); // Redireciona pro Formulário de Login
         }, 3000);
-        location.assign("/index.html");
         
     } catch (error) {
         throw new Error(error);

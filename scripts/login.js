@@ -45,10 +45,12 @@ async function login () {
 
         saveLogin(data);
 
+        updateButtonText("Redirecionando usuário...");
+
+        // Redireciona usuário para o painel de admin
         setTimeout(() => {
-            updateButtonText("Redirecionando usuário...");
-        }, 3000);
-        location.assign("/pages/painel-admin.html");
+            location.assign("/pages/painel-admin.html");
+        }, 2000);
 
     } catch (error) {
         throw new Error(error);
