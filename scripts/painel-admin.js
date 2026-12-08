@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
     logoutBtn.addEventListener("click", () => {
         logout();
         location.assign("/index.html");
-    });
+    })
 });
 
 init();

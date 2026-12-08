@@ -1,6 +1,6 @@
 const apiURL = "https://todo-api-0hhb.onrender.com";
 
-const registerForm = document.getElementById("signup-form");
+const registerForm = document.getElementById("register-form");
 const registerBtn = document.getElementById("register-btn")
 const usernameInput = document.getElementById('username-input');
 const emailInput = document.getElementById('email-input');
@@ -23,7 +23,7 @@ function enableButtton () {
 async function register() {
     try {
         disableButton();
-        await fetch(apiURL + "/api/register/", {
+        const res = await fetch(apiURL + "/api/register/", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json; charset=UTF-8",
@@ -37,6 +37,7 @@ async function register() {
 
         if (!res.ok) {
             enableButtton();
+            throw new Error(`Erro HTTP: ${res.status}`);
             return
         }
 
@@ -53,7 +54,7 @@ async function register() {
 }
 
 function submitForm () {
-    form.addEventListener("submit", (e) => {
+    registerForm.addEventListener("submit", (e) => {
         e.preventDefault();
         register();
     });
