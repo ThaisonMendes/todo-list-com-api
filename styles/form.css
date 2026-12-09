@@ -24,7 +24,7 @@
     position: relative;
 }
 
-.header-modal .close-icon {
+.header-modal .btn-close-modal {
     position: absolute;
     top: 50%;
     right: 0;
@@ -32,6 +32,8 @@
     color: var(--dark-blue);
     font-size: 24px;
     cursor: pointer;
+    background: none;
+    border: none;
 }
 
 .form__title {

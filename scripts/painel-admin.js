@@ -72,6 +72,8 @@ async function addTask() {
         }
 
         displayToast("Tarefa adicionada com sucesso!", "success");
+        addTaskModal.close();
+        form.reset()
         getTasks();
     } catch (error) {
         displayToast("Não foi possível adicionar a tarefa!", "error");
@@ -101,10 +103,7 @@ async function deleteTask(id) {
     }
 }
 
-async function updateTask(taskID) {
-
-    const newTitle = document.getElementById("title-update");
-    const newDescription = document.getElementById("description-update");
+async function editTask(taskID, newTitle, newDescription) {
 
     try {
         const res = await fetch(apiURL + "/api/tasks/" + taskID, {
@@ -114,8 +113,8 @@ async function updateTask(taskID) {
                 "Content-Type": "application/json; charset=UTF-8"
             },
             body: JSON.stringify({
-                title: newTitle.value,
-                description: newDescription.value,
+                title: newTitle,
+                description: newDescription,
                 done: false
             })
         });
@@ -133,7 +132,32 @@ async function updateTask(taskID) {
     }
 }
 
-function modalUpdateTask(id) {
+function modalUpdateTask(taskIDAtual, tituloAtual, descricaoAtual) {
+    const modal = document.getElementById("update-task-modal");
+    const btnClose = modal.querySelector(".btn-close-modal");
+
+    const titleInput = modal.querySelector(".new-title-input");
+    console.log(titleInput)
+    const descriptionInput = modal.querySelector(".new-description-input");
+    const updateTaskForm = document.getElementById("update-task-form");
+
+    titleInput.value = tituloAtual;
+    descriptionInput.value = descricaoAtual;
+  
+    modal.showModal();
+
+    btnClose.addEventListener("click", () => {
+        modal.close();
+    });
+
+    updateTaskForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        
+        await editTask(taskIDAtual, titleInput.value, descriptionInput.value);
+        getTasks();
+        displayToast("Tarefa alterada com sucesso!", "success");
+        modal.close();
+    })
 
 }
 
@@ -169,13 +193,22 @@ function taskActions () {
         const btn = e.target.closest("button[data-action]");
         if (!btn) return;
 
+        const card = btn.closest(".task-card");
         const id = btn.closest(".task-card").dataset.id;
 
         if (btn.dataset.action === "delete") {
             await deleteTask(id);
             getTasks();
         }
-        // if (btn.dataset.action === "edit") editTask(id);
+
+        if (btn.dataset.action === "edit") {
+            // mostra os inputs e esconde o texto
+            const tituloAtual = card.querySelector(".task-card__title").textContent;
+            const descricaoAtual = card.querySelector(".task-card__description").textContent;
+            
+            modalUpdateTask(id, tituloAtual, descricaoAtual);
+        }
+        
         // if (btn.dataset.action === "complete") completeTask(id);
     });
 }
@@ -183,17 +216,16 @@ function taskActions () {
 function displayToast(mensage, status) {
     const toast = document.getElementById("toast");
     const btnClose = document.getElementById("close-toast-btn");
-    const toastIcon = document.querySelector(".toast-icon");
-    const toastText = document.querySelector(".toast-mensage");
-    const toastArea = document.querySelector(".toast-area");
+    const toastIcon = toast.querySelector(".toast-icon");
+    const toastText = toast.querySelector(".toast-mensage");
 
     if (status === "success") {
-        toast.style.borderColor = "green";
-        toastArea.style.color = "green";
+        toast.style.borderColor = "#10B981";
+        toastIcon.style.color = "#10B981"
         toastIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
     } else if (status === "error") {
         toast.style.borderColor = "red";
-        toastArea.style.color = "red";
+        toastIcon.style.color = "red"
         toastIcon.innerHTML = `<i class="fa-solid fa-circle-xmark"></i>`;
     } else {
         return;

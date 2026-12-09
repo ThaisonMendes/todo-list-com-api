@@ -27,7 +27,7 @@
                     <span class="user-profile__photo" id="user-profile-photo"><!--T--></span>
                     <span class="user-profile__name" id="user-profile-name"><!--Thaison--></span>
                 </div>
-                <button type="button" id="logout-btn">Sair</button>
+                <button type="button" class="logout-btn" id="logout-btn">Sair</button>
             </div>
         </div>
     </header>
@@ -62,7 +62,7 @@
     <dialog class="add-task-modal" id="add-task-modal">
         <div class="header-modal">
             <h1 class="form__title">Nova tarefa</h1>
-            <i id="btn-close-modal-add" class="close-icon fa-regular fa-circle-xmark"></i>
+            <button type="button" class="btn-close-modal" id="btn-close-modal-add"><i class="fa-regular fa-circle-xmark"></i></button>
         </div>
         <span class="line"></span>
         <form class="form" id="task-form">
@@ -81,24 +81,24 @@
     </dialog>
 
     <!-- MODAL DE ALTERAR TAREFA -->
-    <dialog class="add-task-modal" id="add-task-modal">
+    <dialog class="add-task-modal" id="update-task-modal">
         <div class="header-modal">
             <h1 class="form__title">Alterar tarefa</h1>
-            <i id="btn-close-modal-add" class="close-icon fa-regular fa-circle-xmark"></i>
+            <button type="button" class="btn-close-modal"><i class="fa-regular fa-circle-xmark"></i></button>
         </div>
         <span class="line"></span>
-        <form class="form" id="task-form">
+        <form class="form" id="update-task-form">
             <div class="form__group">
                 <label for="task-title-input" class="form__label">Titulo</label>
-                <input type="text" class="form__input" id="task-title-input" placeholder="Ex.: Estudar Front End" required>
+                <input type="text" class="form__input new-title-input" placeholder="Ex.: Estudar Front End" required>
                 <p class="message-error"></p>
             </div>
             <div class="form__group">
                 <label for="task-description-input" class="form__label">Descrição</label>
-                <textarea class="form__input form__input--textarea" id="task-description-input" placeholder="Ex.: Pesquisar uma API" required></textarea>
+                <textarea class="form__input form__input--textarea new-description-input" placeholder="Ex.: Pesquisar uma API" required></textarea>
                 <p class="message-error"></p>
             </div>
-            <button type="submit" class="form__button">Adicionar</button>
+            <button type="submit" class="form__button">Salvar alterações</button>
         </form>
     </dialog>
 
