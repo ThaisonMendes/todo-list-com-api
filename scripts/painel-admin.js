@@ -15,7 +15,8 @@ const addTaskModal = document.getElementById("add-task-modal"); // Modal de adic
 // NAVBAR
 const logoutBtn = document.getElementById("logout-btn");
 
-function refreshNavbar() {
+function hasPermission() {
+    let hasPermission = isLoggedIn();
     logoutBtn.hidden = !isLoggedIn();
     document.getElementById('btn-open-modal-add').hidden = !isLoggedIn();
 
@@ -26,6 +27,55 @@ function refreshNavbar() {
         document.querySelector(".user-profile").classList.add('user-profile--open');
     } else {
         document.querySelector(".user-profile").classList.remove('user-profile--open');
+    }
+}
+
+async function addTask() {
+    try {
+        const res = await fetch(apiURL + "/api/tasks/", {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ` + getToken(),
+                "Content-Type": "application/json; charset=UTF-8"
+            },
+            body: JSON.stringify({
+                title: titleInput.value,
+                description: descriptionInput.value,
+                done: false
+            })
+        });
+
+        if (!res.ok) {
+            throw new Error(`Erro HTTP: ${res.status}`);
+        }
+
+        displayToast("Tarefa adicionada com sucesso!", "success");
+        getTasks();
+    } catch (error) {
+        displayToast("Não foi possível adicionar a tarefa!", "error");
+        throw new Error(error);
+    }
+}
+
+async function deleteTask(id) {
+    try {
+        const res = await fetch(apiURL + "/api/tasks/" + id, {
+            method: "DELETE",
+            headers: {
+                "Authorization": "Bearer " + getToken(),
+                "Content-Type": "application/json; charset=UTF-8"
+            }
+        })
+
+        if (!res.ok) {
+            displayToast("Não foi possível deletar.", "error");
+            throw new Error("Erro HTTP: " + res.status);
+        }
+
+        displayToast("Tarefa deletada com sucesso!", "success");
+    } catch (error) {
+        displayToast("Não foi possível deletar a tarefa!", "error");
+        throw new Error(error);
     }
 }
 
@@ -51,65 +101,48 @@ async function getTasks() {
     }
 }
 
-async function renderTasks(tasks) {
+function renderTasks(tasks) {
     tasksContainer.textContent = "";
+    let html = "";
 
     tasks.forEach((task) => {
-        tasksContainer.innerHTML += `<li class="task-card">
+        html += `<li class="task-card" data-id="${task.id}">
             <h2 class="task-card__title">${task.title}</h2>
             <p class="task-card__description">${task.description}</p>
             <div class="task-card__btn-area">
-                <button type="button" class="task-card__btn--blue" onclick="editTask(${task.id})">
+                <button type="button" class="task-card__btn--blue" data-action="edit">
                     <i class="fa-solid fa-pen-to-square"></i>
                     <span>Editar</span>
                 </button>
-                <button type="button" class="task-card__btn--red" onclick="deleteTask(${task.id})">
+                <button type="button" class="task-card__btn--red" data-action="delete">
                     <i class="fa-solid fa-trash-can"></i>
                     <span>Deletar</span>
                 </button>
-                <button type="button" class="task-card__btn--green" onclick="completeTask(${task.id})">
+                <button type="button" class="task-card__btn--green" data-action="complete">
                     <i class="fa-solid fa-check"></i>
                     <span>Concluir</span>
                 </button>
             </div>
         </li>`
     });
+    tasksContainer.innerHTML = html;
 }
 
-async function addTask() {
-    try {
-        const res = await fetch(apiURL + "/api/tasks/", {
-            method: "POST",
-            headers: {
-                "Authorization": `Bearer ` + getToken(),
-                "Content-Type": "application/json; charset=UTF-8"
-            },
-            body: JSON.stringify({
-                title: titleInput.value,
-                description: descriptionInput.value,
-                done: true
-            })
-        });
+function taskActions () {
+    tasksContainer.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
 
-        if (!res.ok) {
-            throw new Error(`Erro HTTP: ${res.status}`);
+        const id = btn.closest(".task-card").dataset.id;
+
+        if (btn.dataset.action === "delete") {
+            await deleteTask(id);
+            getTasks();
         }
-
-        displayToast("Tarefa adicionada com sucesso!", "success");
-        getTasks();
-    } catch (error) {
-        displayToast("Não foi possível adicionar a tarefa!", "error");
-        throw new Error(error);
-    }
+        // if (btn.dataset.action === "edit") editTask(id);
+        // if (btn.dataset.action === "complete") completeTask(id);
+    });
 }
-
-// async function deleteTask() {
-//     try {
-
-//     } catch (error) {
-
-//     }
-// }
 
 function displayToast(mensage, status) {
     const toast = document.getElementById("toast");
@@ -141,24 +174,34 @@ function displayToast(mensage, status) {
     }, 5000);
 }
 
-function submitRegister() {
+function sendTask () {
     form.addEventListener("submit", (e) => {
         e.preventDefault();
         addTask();
     });
 }
 
+async function init () {
+    if (isLoggedIn()) {
+        try {
+            logoutBtn.addEventListener("click", () => {
+                logout();
+                location.assign("/index.html");
+            })
+            await getTasks();
+            taskActions();
+            sendTask()
+        } catch (error) {
+            throw new Error(error);
+        }
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-    refreshNavbar();
+    hasPermission();
 
     document.getElementById('btn-open-modal-add').addEventListener("click", () => { addTaskModal.showModal() });
     document.getElementById('btn-close-modal-add').addEventListener("click", () => { addTaskModal.close() });
-    
-    logoutBtn.addEventListener("click", () => {
-        logout();
-        location.assign("/index.html");
-    })
 
-    getTasks();
-    submitRegister();
+    init();
 });
