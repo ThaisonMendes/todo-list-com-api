@@ -15,7 +15,7 @@ header h1 {
     min-height: 64px;
 }
 
-.navbar h1:nth-child(1) {
+.navbar h1:first-child {
     margin-right: auto;
 }
 
@@ -71,8 +71,9 @@ header h1 {
 }
 
 .tasks-container {
+    list-style-type: none;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 20px;
 }
 
@@ -80,7 +81,7 @@ header h1 {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    min-height: 240px;
+    min-height: 280px;
     padding: 1rem;
     background-color: #fff;
     border-bottom: 6px solid var(--blue);
@@ -91,13 +92,15 @@ header h1 {
 }
 
 .task-card__description {
+    font-size: 15px;
     text-align: justify;
 }
 
 .task-card__btn-area {
+    margin-top: auto;
     display: flex;
-    gap: 4px;
     flex-wrap: wrap;
+    gap: 4px;
 }
 
 .task-card__btn-area button {
@@ -148,4 +151,47 @@ header h1 {
 
 .add-task-modal::backdrop {
   background: rgba(0, 0, 0, 0.5);
+}
+
+.toast {
+    position: fixed;
+    top: 60px;
+    right: 0;
+    padding: 10px;
+    padding-right: 40px;
+    background: white;
+    border-radius: 4px;
+    border-left: 4px solid green;
+    translate: 100% 0;
+    transition: translate 0.5s ease-in-out;
+    z-index: 1;
+}
+
+.toast.show {
+    translate: -30% 0;
+}
+
+.toast.hidden {
+    translate: 100% 0;
+}
+
+.toast-area {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: green;
+}
+
+.toast-icon {
+    font-size: 24px;
+}
+.close-toast-btn {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translate(-50%, -50%);
+    background: none;
+    border: none;
+    color: #444;
+    cursor: pointer;
 }

@@ -34,9 +34,8 @@
     <main>
         <section class="painel">
             <div class="container">
-                <div class="tasks-container" id="tasks-container">
-                    <div class="task-card">
-                        <small class="task-card__date">20/11/2026</small>
+                <ul class="tasks-container" id="tasks-container">
+                    <!-- <li class="task-card">
                         <h2 class="task-card__title">TITULO</h2>
                         <p class="task-card__description">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt maxime aut modi explicabo rerum distinctio quod expedita exercitationem molestiae magni ducimus, totam sint! Nemo numquam nesciunt quos aliquid delectus dolorem!</p>
                         <div class="task-card__btn-area">
@@ -53,8 +52,8 @@
                                 <span>Concluir</span>
                             </button>
                         </div>
-                    </div>
-                </div>
+                    </li> -->
+                </ul>
             </div>
         </section>
     </main>
@@ -80,5 +79,14 @@
             <button type="submit" class="form__button">Adicionar</button>
         </form>
     </dialog>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <div class="toast-area">
+            <span class="toast-icon"><i class="fa-solid fa-circle-check"></i></span>
+            <p class="toast-mensage">Sucesso</p>
+        </div>
+        <button type="button" class="close-toast-btn" id="close-toast-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
 </body>
 </html>

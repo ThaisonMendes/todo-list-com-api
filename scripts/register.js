@@ -1,7 +1,7 @@
 const apiURL = "https://todo-api-0hhb.onrender.com";
 
 const registerForm = document.getElementById("register-form");
-const registerBtn = document.getElementById("register-btn")
+const registerBtn = document.getElementById("register-btn");
 const usernameInput = document.getElementById('username-input');
 const emailInput = document.getElementById('email-input');
 const passwordInput = document.getElementById('password-input');
