@@ -40,9 +40,13 @@ header h1 {
 }
 
 .user-profile {
-    display: flex;
+    display: none;
     align-items: center;
     gap: 10px;
+}
+
+.user-profile--open {
+    display: flex;
 }
 
 .user-profile__photo {

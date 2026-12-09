@@ -80,6 +80,28 @@
         </form>
     </dialog>
 
+    <!-- MODAL DE ALTERAR TAREFA -->
+    <dialog class="add-task-modal" id="add-task-modal">
+        <div class="header-modal">
+            <h1 class="form__title">Alterar tarefa</h1>
+            <i id="btn-close-modal-add" class="close-icon fa-regular fa-circle-xmark"></i>
+        </div>
+        <span class="line"></span>
+        <form class="form" id="task-form">
+            <div class="form__group">
+                <label for="task-title-input" class="form__label">Titulo</label>
+                <input type="text" class="form__input" id="task-title-input" placeholder="Ex.: Estudar Front End" required>
+                <p class="message-error"></p>
+            </div>
+            <div class="form__group">
+                <label for="task-description-input" class="form__label">Descrição</label>
+                <textarea class="form__input form__input--textarea" id="task-description-input" placeholder="Ex.: Pesquisar uma API" required></textarea>
+                <p class="message-error"></p>
+            </div>
+            <button type="submit" class="form__button">Adicionar</button>
+        </form>
+    </dialog>
+
     <!-- TOAST -->
     <div class="toast" id="toast">
         <div class="toast-area">

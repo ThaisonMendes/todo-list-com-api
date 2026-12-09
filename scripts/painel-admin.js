@@ -15,6 +15,42 @@ const addTaskModal = document.getElementById("add-task-modal"); // Modal de adic
 // NAVBAR
 const logoutBtn = document.getElementById("logout-btn");
 
+function atualizarNavbar() {
+    logoutBtn.hidden = !isLoggedIn();
+    document.getElementById('btn-open-modal-add').hidden = !isLoggedIn();
+
+    if (isLoggedIn()) {
+        const userData = getUser();
+        document.getElementById("user-profile-name").textContent = userData.username;
+        document.getElementById("user-profile-photo").textContent = userData.username[0];
+        document.querySelector(".user-profile").classList.add('user-profile--open');
+    } else {
+        document.querySelector(".user-profile").classList.remove('user-profile--open');
+    }
+}
+
+async function getTasks() {
+    try {
+        const res = await fetch(apiURL + "/api/tasks/", {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${getToken()}`,
+                "Content-Type": "application/json"
+            }
+        });
+
+        if (!res.ok) {
+            throw new Error(`Erro HTTP: ${res.status}`);
+        }
+        
+        tasksDataArr = await res.json();
+
+        renderTasks(tasksDataArr)
+    } catch (error) {
+        throw new Error(error);
+    }
+}
+
 async function addTask() {
     try {
         const res = await fetch(apiURL + "/api/tasks/", {
@@ -31,6 +67,7 @@ async function addTask() {
         });
 
         if (!res.ok) {
+            displayToast("Não foi possível adicionar a tarefa!", "error");
             throw new Error(`Erro HTTP: ${res.status}`);
         }
 
@@ -64,26 +101,40 @@ async function deleteTask(id) {
     }
 }
 
-async function getTasks() {
+async function updateTask(taskID) {
+
+    const newTitle = document.getElementById("title-update");
+    const newDescription = document.getElementById("description-update");
+
     try {
-        const res = await fetch(apiURL + "/api/tasks/", {
-            method: "GET",
+        const res = await fetch(apiURL + "/api/tasks/" + taskID, {
+            method: "PATCH",
             headers: {
-                "Authorization": `Bearer ${getToken()}`,
-                "Content-Type": "application/json"
-            }
+                "Authorization": `Bearer ` + getToken(),
+                "Content-Type": "application/json; charset=UTF-8"
+            },
+            body: JSON.stringify({
+                title: newTitle.value,
+                description: newDescription.value,
+                done: false
+            })
         });
 
         if (!res.ok) {
+            displayToast("Não foi possível atualizar a tarefa!", "error");
             throw new Error(`Erro HTTP: ${res.status}`);
         }
-        
-        tasksDataArr = await res.json();
 
-        renderTasks(tasksDataArr)
+        displayToast("Tarefa atualiza com sucesso!", "success");
+        getTasks();
     } catch (error) {
+        displayToast("Não foi possível atualizar a tarefa!", "error");
         throw new Error(error);
     }
+}
+
+function modalUpdateTask(id) {
+
 }
 
 function renderTasks(tasks) {
@@ -179,11 +230,10 @@ async function init () {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-
+    atualizarNavbar();
     // Impedi entrada de pessoas não logadas
     if (!isLoggedIn()) {
         location.assign("/index.html");
-        return;
     }
 
     // Abrir e fechar modal
