@@ -15,21 +15,6 @@ const addTaskModal = document.getElementById("add-task-modal"); // Modal de adic
 // NAVBAR
 const logoutBtn = document.getElementById("logout-btn");
 
-function hasPermission() {
-    let hasPermission = isLoggedIn();
-    logoutBtn.hidden = !isLoggedIn();
-    document.getElementById('btn-open-modal-add').hidden = !isLoggedIn();
-
-    if (isLoggedIn()) {
-        const userData = getUser();
-        document.getElementById("user-profile-name").textContent = userData.username;
-        document.getElementById("user-profile-photo").textContent = userData.username[0];
-        document.querySelector(".user-profile").classList.add('user-profile--open');
-    } else {
-        document.querySelector(".user-profile").classList.remove('user-profile--open');
-    }
-}
-
 async function addTask() {
     try {
         const res = await fetch(apiURL + "/api/tasks/", {
@@ -184,10 +169,6 @@ function sendTask () {
 async function init () {
     if (isLoggedIn()) {
         try {
-            logoutBtn.addEventListener("click", () => {
-                logout();
-                location.assign("/index.html");
-            })
             await getTasks();
             taskActions();
             sendTask()
@@ -198,10 +179,23 @@ async function init () {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    hasPermission();
 
+    // Impedi entrada de pessoas não logadas
+    if (!isLoggedIn()) {
+        location.assign("/index.html");
+        return;
+    }
+
+    // Abrir e fechar modal
     document.getElementById('btn-open-modal-add').addEventListener("click", () => { addTaskModal.showModal() });
     document.getElementById('btn-close-modal-add').addEventListener("click", () => { addTaskModal.close() });
 
+    // Desloga usuário
+    logoutBtn.addEventListener("click", () => {
+        logout();
+        location.assign("/index.html");
+    })
+
+    // Inicializa funções de tarefa.
     init();
 });
