@@ -1,6 +1,6 @@
+import { apiURL } from '/scripts/config.js'
 import { logout, getToken, getUser, isLoggedIn } from '/scripts/auth.js'
-
-const apiURL = "https://todo-api-0hhb.onrender.com";
+import { displayToast } from '/scripts/toast.js'
 
 // FORMULARIO
 const form = document.getElementById("task-form");
@@ -114,8 +114,7 @@ async function editTask(taskID, newTitle, newDescription) {
             },
             body: JSON.stringify({
                 title: newTitle,
-                description: newDescription,
-                done: false
+                description: newDescription
             })
         });
 
@@ -132,14 +131,13 @@ async function editTask(taskID, newTitle, newDescription) {
     }
 }
 
-function modalUpdateTask(taskIDAtual, tituloAtual, descricaoAtual) {
+function modalEditTask(taskIDAtual, tituloAtual, descricaoAtual) {
     const modal = document.getElementById("update-task-modal");
     const btnClose = modal.querySelector(".btn-close-modal");
 
-    const titleInput = modal.querySelector(".new-title-input");
-    console.log(titleInput)
-    const descriptionInput = modal.querySelector(".new-description-input");
     const updateTaskForm = document.getElementById("update-task-form");
+    const titleInput = modal.querySelector(".new-title-input");
+    const descriptionInput = modal.querySelector(".new-description-input");
 
     titleInput.value = tituloAtual;
     descriptionInput.value = descricaoAtual;
@@ -155,10 +153,33 @@ function modalUpdateTask(taskIDAtual, tituloAtual, descricaoAtual) {
         
         await editTask(taskIDAtual, titleInput.value, descriptionInput.value);
         getTasks();
-        displayToast("Tarefa alterada com sucesso!", "success");
         modal.close();
     })
 
+}
+
+async function completeTask(taskID, newStatus) {
+    try {
+        const res = await fetch(apiURL + "/api/tasks/" + taskID, {
+            method: "PATCH",
+            headers: {
+                "Authorization": `Bearer ` + getToken(),
+                "Content-Type": "application/json; charset=UTF-8"
+            },
+            body: JSON.stringify({
+                done: newStatus
+            })
+        });
+
+        if (!res.ok) {
+            displayToast("Não foi possível atualizar o status da tarefa!", "error");
+            throw new Error(`Erro HTTP: ${res.status}`);
+        }
+        
+    } catch (error) {
+        displayToast("Não foi possível atualizar o status da tarefa!", "error");
+        throw new Error(error);
+    }
 }
 
 function renderTasks(tasks) {
@@ -166,7 +187,7 @@ function renderTasks(tasks) {
     let html = "";
 
     tasks.forEach((task) => {
-        html += `<li class="task-card" data-id="${task.id}">
+        html += `<li class="task-card ${task.done ? "task-card--checked": ""}" data-id="${task.id}">
             <h2 class="task-card__title">${task.title}</h2>
             <p class="task-card__description">${task.description}</p>
             <div class="task-card__btn-area">
@@ -178,9 +199,13 @@ function renderTasks(tasks) {
                     <i class="fa-solid fa-trash-can"></i>
                     <span>Deletar</span>
                 </button>
-                <button type="button" class="task-card__btn--green" data-action="complete">
+                <button type="button" class="task-card__btn--green btn-check ${task.done ? "hidden": ""}" data-action="complete">
                     <i class="fa-solid fa-check"></i>
                     <span>Concluir</span>
+                </button>
+                <button type="button" class="task-card__btn--red btn-unchecked ${task.done ? "": "hidden"}" data-action="complete">
+                    <i class="fa-solid fa-x"></i>
+                    <span>Desmarcar</span>
                 </button>
             </div>
         </li>`
@@ -202,44 +227,31 @@ function taskActions () {
         }
 
         if (btn.dataset.action === "edit") {
-            // mostra os inputs e esconde o texto
+
             const tituloAtual = card.querySelector(".task-card__title").textContent;
             const descricaoAtual = card.querySelector(".task-card__description").textContent;
             
-            modalUpdateTask(id, tituloAtual, descricaoAtual);
+            modalEditTask(id, tituloAtual, descricaoAtual);
         }
-        
-        // if (btn.dataset.action === "complete") completeTask(id);
-    });
-}
 
-function displayToast(mensage, status) {
-    const toast = document.getElementById("toast");
-    const btnClose = document.getElementById("close-toast-btn");
-    const toastIcon = toast.querySelector(".toast-icon");
-    const toastText = toast.querySelector(".toast-mensage");
+        if (btn.dataset.action === "complete") {
+            const buttons = card.querySelectorAll('[data-action="complete"]')
 
-    if (status === "success") {
-        toast.style.borderColor = "#10B981";
-        toastIcon.style.color = "#10B981"
-        toastIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
-    } else if (status === "error") {
-        toast.style.borderColor = "red";
-        toastIcon.style.color = "red"
-        toastIcon.innerHTML = `<i class="fa-solid fa-circle-xmark"></i>`;
-    } else {
-        return;
-    }
+            if (btn.classList.contains("btn-check")) {
+                await completeTask(id, true);
+                buttons[1].classList.remove("hidden");
+                buttons[0].classList.add("hidden");
+            }
 
-    toastText.textContent = mensage;
+            if (btn.classList.contains("btn-unchecked")) {
+                await completeTask(id, false);
+                buttons[0].classList.remove("hidden");
+                buttons[1].classList.add("hidden");
+            }
+            getTasks();
+        }
     
-    toast.classList.add("show");
-    btnClose.addEventListener("click", () => {
-        toast.classList.remove("show");
     });
-    setTimeout(() => {
-        toast.classList.remove("show");
-    }, 5000);
 }
 
 function sendTask () {
@@ -266,6 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Impedi entrada de pessoas não logadas
     if (!isLoggedIn()) {
         location.assign("/index.html");
+        return;
     }
 
     // Abrir e fechar modal

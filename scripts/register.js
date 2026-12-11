@@ -1,4 +1,4 @@
-const apiURL = "https://todo-api-0hhb.onrender.com";
+import { apiURL } from '/scripts/config.js'
 
 const registerForm = document.getElementById("register-form");
 const registerBtn = document.getElementById("register-btn");
@@ -38,12 +38,9 @@ async function register() {
         if (!res.ok) {
             enableButtton();
             throw new Error(`Erro HTTP: ${res.status}`);
-            return
         }
 
-        console.log("Usuário cadastrado com sucesso!");
-
-        updateButtonText("Redirecionando usuário...");
+        updateButtonText("Indo para login...");
         setTimeout(() => {
             location.assign("/index.html"); // Redireciona pro Formulário de Login
         }, 3000);

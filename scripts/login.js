@@ -1,6 +1,5 @@
+import { apiURL } from '/scripts/config.js'
 import { saveLogin } from '/scripts/auth.js'
-
-const apiURL = "https://todo-api-0hhb.onrender.com";
 
 const loginForm = document.getElementById('login-form');
 const loginBtn = document.getElementById('login-btn');
@@ -41,11 +40,10 @@ async function login () {
         }
         
         const data = await res.json();
-        console.log(data);
 
         saveLogin(data);
 
-        updateButtonText("Redirecionando usuário...");
+        updateButtonText("Entrando...");
 
         // Redireciona usuário para o painel de admin
         setTimeout(() => {

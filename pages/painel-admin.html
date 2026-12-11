@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="/styles/global.css">
     <link rel="stylesheet" href="/styles/painel.css">
     <link rel="stylesheet" href="/styles/form.css">
+    <link rel="stylesheet" href="/styles/toast.css">
     <!-- Scripts -->
     <script src="/scripts/painel-admin.js" type="module" defer></script>
 </head>
@@ -34,26 +35,8 @@
     <main>
         <section class="painel">
             <div class="container">
-                <ul class="tasks-container" id="tasks-container">
-                    <!-- <li class="task-card">
-                        <h2 class="task-card__title">TITULO</h2>
-                        <p class="task-card__description">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt maxime aut modi explicabo rerum distinctio quod expedita exercitationem molestiae magni ducimus, totam sint! Nemo numquam nesciunt quos aliquid delectus dolorem!</p>
-                        <div class="task-card__btn-area">
-                            <button type="button" class="task-card__btn--blue">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                                <span>Editar</span>
-                            </button>
-                            <button type="button" class="task-card__btn--red">
-                                <i class="fa-solid fa-trash-can"></i>
-                                <span>Deletar</span>
-                            </button>
-                            <button type="button" class="task-card__btn--green">
-                                <i class="fa-solid fa-check"></i>
-                                <span>Concluir</span>
-                            </button>
-                        </div>
-                    </li> -->
-                </ul>
+                <!-- LISTA DE TAREFAS ONDE SAO RENDERIZADAS -->
+                <ul class="tasks-container" id="tasks-container"></ul>
             </div>
         </section>
     </main>
@@ -108,7 +91,7 @@
             <span class="toast-icon"><i class="fa-solid fa-circle-check"></i></span>
             <p class="toast-mensage">Sucesso</p>
         </div>
-        <button type="button" class="close-toast-btn" id="close-toast-btn"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="close-toast-btn"><i class="fa-solid fa-xmark"></i></button>
     </div>
 </body>
 </html>

@@ -131,22 +131,6 @@
     font-size: 14px;
 }
 
-.pass-txt {
-    margin: 24px 0 24px 0;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.pass-txt a {
-    font: inherit;
-    color: var(--blue);
-    text-decoration: none;
-}
-
-.pass-txt a:hover {
-    text-decoration: underline;
-}
-
 .sign-txt {
     margin: 24px 0 8px 0;
     text-align: center;
