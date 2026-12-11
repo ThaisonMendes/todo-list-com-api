@@ -1,28 +1,27 @@
 import { apiURL } from '/scripts/config.js'
 import { saveLogin } from '/scripts/auth.js'
+import { updateButtonText , disableButton , enableButton } from '/scripts/form-functions.js';
 
 const loginForm = document.getElementById('login-form');
 const loginBtn = document.getElementById('login-btn');
 const usernameInput = document.getElementById('username-input');
 const passwordInput = document.getElementById('password-input');
 
-function updateButtonText (msg) {
-    loginBtn.textContent = msg;
-}
+function togglePass() {
+    let icone = loginForm.querySelector(".eye-icon");
 
-function disableButton () {
-    loginBtn.disabled = true;
-    updateButtonText("Aguarde...");
-}
-
-function enableButtton () {
-    loginBtn.disabled = false;
-    updateButtonText("Entrar");
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        icone.className = `eye-icon fa-regular fa-eye`;
+    } else {
+        passwordInput.type =  "password";
+        icone.className = `eye-icon fa-regular fa-eye-slash`;
+    }
 }
 
 async function login () {
     try {
-        disableButton();
+        disableButton(loginBtn, "Aguarde...");
         const res = await fetch(apiURL + "/api/login/", {
             method: "POST",
             headers: {
@@ -35,7 +34,7 @@ async function login () {
         });
 
         if (!res.ok) {
-            enableButtton();
+            enableButton(loginBtn, "Entrar");
             return;
         }
         
@@ -43,7 +42,7 @@ async function login () {
 
         saveLogin(data);
 
-        updateButtonText("Entrando...");
+        updateButtonText(loginBtn, "Entrando...");
 
         // Redireciona usuário para o painel de admin
         setTimeout(() => {
@@ -67,5 +66,6 @@ function init() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    loginForm.querySelector('.togglePassBtn').addEventListener("click", () => { togglePass() });
     init()
 });

@@ -1,9 +1,11 @@
 import { apiURL } from '/scripts/config.js'
 import { logout, getToken, getUser, isLoggedIn } from '/scripts/auth.js'
 import { displayToast } from '/scripts/toast.js'
+import { updateButtonText , disableButton , enableButton } from '/scripts/form-functions.js';
 
 // FORMULARIO
 const form = document.getElementById("task-form");
+const addTaskBtn = document.getElementById("addTaskBtn");
 const titleInput = document.getElementById("task-title-input");
 const descriptionInput = document.getElementById("task-description-input");
 const tasksContainer = document.getElementById("tasks-container");
@@ -53,6 +55,7 @@ async function getTasks() {
 
 async function addTask() {
     try {
+        disableButton(addTaskBtn, "Aguarde...");
         const res = await fetch(apiURL + "/api/tasks/", {
             method: "POST",
             headers: {
@@ -67,23 +70,28 @@ async function addTask() {
         });
 
         if (!res.ok) {
+            enableButton(addTaskBtn, "Adicionar");
             displayToast("Não foi possível adicionar a tarefa!", "error");
             throw new Error(`Erro HTTP: ${res.status}`);
         }
 
         displayToast("Tarefa adicionada com sucesso!", "success");
-        addTaskModal.close();
+
+        enableButton(addTaskBtn, "Adicionar");
         form.reset()
+        addTaskModal.close();
+        
         getTasks();
     } catch (error) {
+        enableButton(addTaskBtn, "Adicionar");
         displayToast("Não foi possível adicionar a tarefa!", "error");
         throw new Error(error);
     }
 }
 
-async function deleteTask(id) {
+async function deleteTask(taskID) {
     try {
-        const res = await fetch(apiURL + "/api/tasks/" + id, {
+        const res = await fetch(apiURL + "/api/tasks/" + taskID, {
             method: "DELETE",
             headers: {
                 "Authorization": "Bearer " + getToken(),

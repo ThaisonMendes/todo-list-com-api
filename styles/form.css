@@ -114,12 +114,15 @@
     padding-right: 36px;
 }
 
-.form__input--togglePassIcon  {
+.togglePassBtn  {
     position: absolute;
     top: 50%;
     right: 0;
     transform: translate(-50%, -50%);
+    background: none;
+    font-size: 1rem;
     color: var(--blue);
+    border: none;
     cursor: pointer;
 }
 

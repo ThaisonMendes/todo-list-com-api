@@ -1,4 +1,5 @@
 import { apiURL } from '/scripts/config.js'
+import { updateButtonText , disableButton , enableButton } from '/scripts/form-functions.js';
 
 const registerForm = document.getElementById("register-form");
 const registerBtn = document.getElementById("register-btn");
@@ -6,23 +7,21 @@ const usernameInput = document.getElementById('username-input');
 const emailInput = document.getElementById('email-input');
 const passwordInput = document.getElementById('password-input');
 
-function updateButtonText (msg) {
-    registerBtn.textContent = msg;
-}
+function togglePass() {
+    let icone = registerForm.querySelector(".eye-icon");
 
-function disableButton () {
-    registerBtn.disabled = true;
-    updateButtonText("Aguarde...");
-}
-
-function enableButtton () {
-    registerBtn.disabled = false;
-    updateButtonText("Cadastrar");
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        icone.className = `eye-icon fa-regular fa-eye`;
+    } else {
+        passwordInput.type =  "password";
+        icone.className = `eye-icon fa-regular fa-eye-slash`;
+    }
 }
 
 async function register() {
     try {
-        disableButton();
+        disableButton(registerBtn, "Aguarde...");
         const res = await fetch(apiURL + "/api/register/", {
             method: "POST",
             headers: {
@@ -36,11 +35,11 @@ async function register() {
         });
 
         if (!res.ok) {
-            enableButtton();
+            enableButton(registerBtn, "Cadastrar");
             throw new Error(`Erro HTTP: ${res.status}`);
         }
 
-        updateButtonText("Indo para login...");
+        updateButtonText(registerBtn, "Indo para login...");
         setTimeout(() => {
             location.assign("/index.html"); // Redireciona pro Formulário de Login
         }, 3000);
@@ -62,5 +61,6 @@ function init() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    registerForm.querySelector('.togglePassBtn').addEventListener("click", () => { togglePass() });
     init()
 })
