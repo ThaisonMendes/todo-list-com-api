@@ -126,8 +126,7 @@
     cursor: pointer;
 }
 
-.message-error {
-    display: none;
+.error-message {
     margin-top: 4px;
     color: #ff3277;
     font-weight: 500;

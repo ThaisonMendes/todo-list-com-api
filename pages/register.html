@@ -18,16 +18,17 @@
         <div class="form-container">
             <h1 class="form__title">Cadastro</h1>
             <span class="line"></span>
+            
             <form id="register-form">
                 <div class="form__group">
                     <label for="name-input" class="form__label">Nome</label>
                     <input type="text" class="form__input" id="username-input" required>
-                    <p class="message-error">Campo vazio</p>
+                    <p class="error-message"></p>
                 </div>
                 <div class="form__group">
                     <label for="email-field" class="form__label">E-mail</label>
                     <input type="email" class="form__input" id="email-input" required>
-                    <p class="message-error">E-mail inválido</p>
+                    <p class="error-message"></p>
                 </div>
                 <div class="form__group">
                     <label for="pass-input" class="form__label">Senha</label>
@@ -37,10 +38,10 @@
                             <i class="eye-icon fa-regular fa-eye-slash"></i>
                         </button>
                     </div>
-                    <p class="message-error">Senha inválida</p>
+                    <p class="error-message"></p>
                 </div>
                 <button type="submit" id="register-btn" class="form__button">Cadastrar</button>
-                <p class="message-error">Usuario ou senha inválida</p>
+                <p class="error-message"></p>
             </form>
             <p class="sign-txt">Já tem uma conta? <a href="/index.html">Faça login</a></p>
         </div>

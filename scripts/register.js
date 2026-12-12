@@ -6,6 +6,55 @@ const registerBtn = document.getElementById("register-btn");
 const usernameInput = document.getElementById('username-input');
 const emailInput = document.getElementById('email-input');
 const passwordInput = document.getElementById('password-input');
+const errorElements = document.querySelectorAll(".error-message");
+
+const emailRegex = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+function displayError(el, msg) {
+    el.textContent = msg;
+}
+
+function clearError(el) {
+    el.textContent = "";
+}
+
+// ---------- VALIDAÇÕES DE FORMULÁRIO ----------
+function isNameValid() {
+    if (!usernameInput.value.trim()) {
+        displayError(errorElements[0], "Campo vazio");
+        return false;
+    }
+
+    clearError(errorElements[0]);
+    return true;
+}
+
+function isEmailValid() {
+    const emailValue = emailInput.value.trim();
+
+    if (!emailValue) {
+        displayError(errorElements[1], "Campo vazio");
+        return false;
+    }
+
+    if (!emailRegex.test(emailValue)) {
+        displayError(errorElements[1], 'Por favor, insira um e-mail válido!');
+        return false;
+    }
+
+    clearError(errorElements[1]);
+    return true;
+}
+
+function isPassValid() {
+    if (passwordInput.value.trim().length < 6) {
+        displayError(errorElements[2], "A senha deve ter pelo menos 6 caracteres");
+        return false;
+    }
+
+    clearError(errorElements[2]);
+    return true;
+}
 
 function togglePass() {
     let icone = registerForm.querySelector(".eye-icon");
@@ -34,17 +83,19 @@ async function register() {
             }),
         });
 
-        if (!res.ok) {
-            enableButton(registerBtn, "Cadastrar");
+        if (!res.ok) {      
             throw new Error(`Erro HTTP: ${res.status}`);
         }
-
+        
+        clearError(errorElements[3]);
         updateButtonText(registerBtn, "Indo para login...");
         setTimeout(() => {
             location.assign("/index.html"); // Redireciona pro Formulário de Login
         }, 3000);
         
     } catch (error) {
+        displayError(errorElements[3], "Usuario ou senha inválida");
+        enableButton(registerBtn, "Cadastrar");
         throw new Error(error);
     }
 }
@@ -52,15 +103,35 @@ async function register() {
 function submitForm () {
     registerForm.addEventListener("submit", (e) => {
         e.preventDefault();
+
+        const nameOk = isNameValid();
+        const emailOk = isEmailValid();
+        const passOk = isPassValid();
+
+        if (!(nameOk && emailOk && passOk)) {
+            displayError(errorElements[3], "Preencha todos os campos corretamente!");
+            return;
+        }
+
         register();
     });
 }
 
 function init() {
+    registerForm.addEventListener('input', (e) => {
+        const el = e.target;
+
+        // só valida visualmente o campo que o usuário está digitando
+        if (el === usernameInput) isNameValid();
+        if (el === emailInput) isEmailValid();
+        if (el === passwordInput) isPassValid();
+
+    });
+
+    registerForm.querySelector('.togglePassBtn').addEventListener("click", () => { togglePass() });
     submitForm();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    registerForm.querySelector('.togglePassBtn').addEventListener("click", () => { togglePass() });
     init()
 })
