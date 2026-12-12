@@ -1,6 +1,6 @@
-import { apiURL } from '/scripts/config.js'
-import { saveLogin } from '/scripts/auth.js'
-import { updateButtonText , disableButton , enableButton } from '/scripts/form-functions.js';
+import { apiURL } from './config.js'
+import { saveLogin } from './auth.js'
+import { updateButtonText , disableButton , enableButton } from './form-functions.js';
 
 const loginForm = document.getElementById('login-form');
 const loginBtn = document.getElementById('login-btn');
@@ -76,7 +76,7 @@ async function login () {
 
         // Redireciona usuário para o painel de admin
         setTimeout(() => {
-            location.assign("/pages/painel-admin.html");
+            location.assign("./painel-admin.html");
         }, 2000);
 
     } catch (error) {

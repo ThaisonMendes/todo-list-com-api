@@ -1,7 +1,7 @@
-import { apiURL } from '/scripts/config.js'
-import { logout, getToken, getUser, isLoggedIn } from '/scripts/auth.js'
-import { displayToast } from '/scripts/toast.js'
-import { updateButtonText , disableButton , enableButton } from '/scripts/form-functions.js';
+import { apiURL } from './config.js'
+import { logout, getToken, getUser, isLoggedIn } from './auth.js'
+import { displayToast } from './toast.js'
+import { disableButton , enableButton } from './form-functions.js';
 
 // FORMULARIO
 const form = document.getElementById("task-form");
@@ -307,7 +307,7 @@ document.addEventListener("DOMContentLoaded", () => {
     atualizarNavbar();
     // Impedi entrada de pessoas não logadas
     if (!isLoggedIn()) {
-        location.assign("/index.html");
+        location.assign("./index.html");
         return;
     }
 
@@ -318,7 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Desloga usuário
     logoutBtn.addEventListener("click", () => {
         logout();
-        location.assign("/index.html");
+        location.assign("./index.html");
     })
 
     // Inicializa funções de tarefa.

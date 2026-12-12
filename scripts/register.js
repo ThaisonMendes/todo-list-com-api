@@ -1,5 +1,5 @@
-import { apiURL } from '/scripts/config.js'
-import { updateButtonText , disableButton , enableButton } from '/scripts/form-functions.js';
+import { apiURL } from './config.js'
+import { updateButtonText , disableButton , enableButton } from './form-functions.js';
 
 const registerForm = document.getElementById("register-form");
 const registerBtn = document.getElementById("register-btn");
@@ -90,11 +90,11 @@ async function register() {
         clearError(errorElements[3]);
         updateButtonText(registerBtn, "Indo para login...");
         setTimeout(() => {
-            location.assign("/index.html"); // Redireciona pro Formulário de Login
+            location.assign("./index.html"); // Redireciona pro Formulário de Login
         }, 3000);
         
     } catch (error) {
-        displayError(errorElements[3], "Usuario ou senha inválida");
+        displayError(errorElements[3], "Não foi possivel criar conta, confira os dados.");
         enableButton(registerBtn, "Cadastrar");
         throw new Error(error);
     }
