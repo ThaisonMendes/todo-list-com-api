@@ -35,6 +35,13 @@
     <main>
         <section class="painel">
             <div class="container">
+                <!-- FORMULÁRIO DE FILTRAR TAREFAS -->
+                <form id="filterForm" class="filter-form">
+                    <select name="filter" class="filter-select" id="filter">
+                        <option value="pendentes" selected>Pendentes</option>
+                        <option value="concluidas">Concluídas</option>
+                    </select>
+                </form>
                 <!-- LISTA DE TAREFAS ONDE SAO RENDERIZADAS -->
                 <ul class="tasks-container" id="tasks-container"></ul>
             </div>

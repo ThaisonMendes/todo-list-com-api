@@ -9,6 +9,8 @@ const addTaskBtn = document.getElementById("addTaskBtn");
 const titleInput = document.getElementById("task-title-input");
 const descriptionInput = document.getElementById("task-description-input");
 const tasksContainer = document.getElementById("tasks-container");
+const filterForm = document.getElementById("filterForm");
+const filterSelect = document.getElementById("filter");
 let tasksDataArr = [];
 
 // MODAL
@@ -31,6 +33,19 @@ function atualizarNavbar() {
     }
 }
 
+const filtrarTarefas  = (array, option) => {
+  const filtrados = array.filter((task) => {
+    if (option === "concluidas") {
+        return task.done === true
+    }
+    if (option === "pendentes") {
+        return task.done === false
+    }
+  });
+  console.log(filtrados);
+  return filtrados;
+}
+
 async function getTasks() {
     try {
         const res = await fetch(apiURL + "/api/tasks/", {
@@ -46,8 +61,8 @@ async function getTasks() {
         }
         
         tasksDataArr = await res.json();
-
-        renderTasks(tasksDataArr)
+        
+        renderTasks(filtrarTarefas(tasksDataArr, filterSelect.value))
     } catch (error) {
         throw new Error(error);
     }
@@ -279,6 +294,13 @@ async function init () {
             throw new Error(error);
         }
     }
+    filterForm.addEventListener("change", () => {
+    
+        let filtrados = filtrarTarefas(tasksDataArr, filterSelect.value);
+        tasksContainer.textContent = "";
+        renderTasks(filtrados);
+    
+    });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
